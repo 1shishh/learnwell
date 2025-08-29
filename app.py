@@ -1,3 +1,5 @@
+# app.py
+
 import sys
 import os
 from dotenv import load_dotenv
@@ -45,7 +47,7 @@ FFMPEG_URL = "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
 
 
 class StreamingResponseManager:
-    """ストリーミングレスポンスの統一管理"""
+    """Manages streaming responses uniformly."""
     
     def __init__(self, logger=None):
         self.logger = logger
@@ -153,7 +155,7 @@ class StreamingResponseManager:
 
 
 class PerformanceMonitor:
-    """軽量パフォーマンス監視"""
+    """Lightweight performance monitoring."""
     
     def __init__(self, logger=None):
         self.logger = logger
@@ -205,7 +207,7 @@ class PerformanceMonitor:
 
 
 class OptimizedTextProcessor:
-    """テキスト処理の最適化"""
+    """Optimized text processing."""
     
     @staticmethod
     def smart_chunk_split(text: str, max_chunk_size: int = 15000) -> list[str]:
@@ -930,7 +932,7 @@ class GeminiStyleApp(QMainWindow):
             self.ai_response_widget.setHtml(error_md)
             
     def request_stop_worker(self):
-        """ユーザーからの要求でWorkerプロセスを中断する"""
+        """Stops the worker process upon user request."""
         self.logger.info("User requested to stop the worker process.")
         
         self.cleanup_worker()

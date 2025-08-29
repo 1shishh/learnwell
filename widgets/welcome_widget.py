@@ -5,8 +5,7 @@ from PySide6.QtGui import QPainter, QLinearGradient, QFont, QColor, QBrush, QPen
 
 class GradientLabel(QLabel):
     """
-    QPainterとQVariantAnimationを使ってテキストのグラデーションを
-    アニメーションさせるカスタムQLabel。
+    A custom QLabel that animates a text gradient using QPainter and QVariantAnimation.
     """
     def __init__(self, text, parent=None):
         super().__init__(text, parent)
@@ -16,8 +15,8 @@ class GradientLabel(QLabel):
         self._end_color = QColor(65, 105, 225)  
 
         self.start_color_anim = QVariantAnimation(self)
-        self.start_color_anim.setDuration(4000)  #4s
-        self.start_color_anim.setLoopCount(-1)   #el
+        self.start_color_anim.setDuration(4000)
+        self.start_color_anim.setLoopCount(-1)
         self.start_color_anim.setKeyValueAt(0.0, QColor(138, 43, 226)) 
         self.start_color_anim.setKeyValueAt(0.5, QColor(255, 20, 147))
         self.start_color_anim.setKeyValueAt(1.0, QColor(138, 43, 226)) 
@@ -35,16 +34,16 @@ class GradientLabel(QLabel):
         self.end_color_anim.start()
 
     def _set_start_color(self, color: QColor):
-        """アニメーションから新しい開始色を受け取り、再描画を要求するスロット"""
+        """Slot to receive the new start color from the animation and request a repaint."""
         self._start_color = color
         self.update() 
 
     def _set_end_color(self, color: QColor):
-        """アニメーションから新しい終了色を受け取るスロット"""
+        """Slot to receive the new end color from the animation."""
         self._end_color = color
 
     def paintEvent(self, event):
-        """ウィジェットの描画イベント"""
+        """The widget's paint event."""
         if not self.text():
             return
 
@@ -69,7 +68,7 @@ class GradientLabel(QLabel):
 
 class WelcomeWidget(QWidget):
     """
-    チャット履歴がない場合に表示されるウェルカム画面ウィジェット。
+    The welcome screen widget, displayed when there is no chat history.
     """
     def __init__(self, parent=None):
         super().__init__(parent)

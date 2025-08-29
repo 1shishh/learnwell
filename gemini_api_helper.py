@@ -40,7 +40,7 @@ class APIKeyValidator(QThread):
                 self.validation_complete.emit(False, f"検証エラー: {error_msg[:100]}...")
 
 class GeminiAPIHelper(QWidget):
-    """Gemini APIキー取得支援ツール"""
+    """A tool to help users obtain a Gemini API key."""
     
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -129,7 +129,7 @@ class GeminiAPIHelper(QWidget):
         layout.addStretch()
         
     def create_step_frame(self, title, description):
-        """ステップフレームを作成"""
+        """Creates a styled frame for a step."""
         frame = QFrame()
         frame.setFrameStyle(QFrame.Shape.Box)
         frame.setStyleSheet("""
@@ -157,7 +157,7 @@ class GeminiAPIHelper(QWidget):
         return frame
     
     def open_ai_studio(self):
-        """Google AI Studioを開く"""
+        """Opens Google AI Studio in the default browser."""
         webbrowser.open("https://aistudio.google.com/")
         QMessageBox.information(
             self, 
@@ -167,7 +167,7 @@ class GeminiAPIHelper(QWidget):
         )
     
     def open_create_key_page(self):
-        """APIキー作成ページを直接開く"""
+        """Opens the API key creation page directly."""
         webbrowser.open("https://aistudio.google.com/app/apikey")
         QMessageBox.information(
             self, 
@@ -177,7 +177,7 @@ class GeminiAPIHelper(QWidget):
         )
     
     def paste_from_clipboard(self):
-        """クリップボードから貼り付け"""
+        """Pastes text from the clipboard."""
         try:
             clipboard_text = pyperclip.paste()
             if clipboard_text and clipboard_text.startswith("AIza"):
@@ -192,7 +192,7 @@ class GeminiAPIHelper(QWidget):
             self.result_label.setStyleSheet("color: #dc3545;")
     
     def validate_api_key(self):
-        """APIキーを検証"""
+        """Validates the entered API key."""
         api_key = self.api_key_input.text().strip()
         
         if not api_key:
@@ -216,7 +216,7 @@ class GeminiAPIHelper(QWidget):
         self.validator.start()
     
     def on_validation_complete(self, is_valid, message):
-        """検証完了時の処理"""
+        """Handles the result of the API key validation."""
         if is_valid:
             self.result_label.setText(f"✅ {message}")
             self.result_label.setStyleSheet("color: #28a745;")
@@ -227,7 +227,7 @@ class GeminiAPIHelper(QWidget):
             self.save_btn.setEnabled(False)
     
     def save_api_key(self):
-        """APIキーを保存"""
+        """Saves the validated API key."""
         api_key = self.api_key_input.text().strip()
         
         if self.parent():
@@ -255,7 +255,7 @@ class GeminiAPIHelper(QWidget):
 
 
 def show_api_key_helper(parent_window=None):
-    """APIキー取得ヘルパーを表示"""
+    """Shows the API key helper window."""
     helper = GeminiAPIHelper(parent_window)
     helper.show()
     return helper

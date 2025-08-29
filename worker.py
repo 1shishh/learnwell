@@ -38,8 +38,8 @@ whisper_models = {}
 
 def get_whisper_model(model_name: str, logger):
     """
-    Whisperモデルをキャッシュから取得、または必要であれば新規にロードする。
-    GPUが利用可能であれば自動でGPUを使用する。
+    Retrieves a Whisper model from cache, or loads a new one if necessary.
+    Automatically uses GPU if available.
     """
     device = "cuda" if GPU_AVAILABLE else "cpu"
     compute_type = "float16" if device == "cuda" else "int8"

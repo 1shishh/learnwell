@@ -1,3 +1,5 @@
+# widgets/history_item_widget.py
+
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QLabel
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QMouseEvent
@@ -36,7 +38,7 @@ class HistoryItemWidget(QWidget):
         self.setCursor(Qt.CursorShape.PointingHandCursor)
 
     def mousePressEvent(self, event: QMouseEvent):
-        """ウィジェットがクリックされたときにシグナルを発信"""
+        """Emits a signal when the widget is clicked."""
         if event.button() == Qt.MouseButton.LeftButton:
             self.clicked.emit()
         super().mousePressEvent(event)

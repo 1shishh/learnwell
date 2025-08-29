@@ -10,7 +10,7 @@ CONVERSATION_DIR = os.path.join(os.path.expanduser('~'), '.learnwell_app', 'cach
 INDEX_FILE = os.path.join(CONVERSATION_DIR, 'index.json')
 
 def init_cache():
-    """会話履歴ディレクトリを初期化"""
+    """Initializes the conversation history directory."""
     os.makedirs(CONVERSATION_DIR, exist_ok=True)
 
 def _read_index():
@@ -29,7 +29,7 @@ def _write_index(index_data):
         json.dump(index_data, f, ensure_ascii=False, indent=2)
 
 def save_conversation(conversation_id, history, processed_content, title, url=None):
-    """会話履歴をJSONファイルとして保存し、索引も更新する"""
+    """Saves conversation history as a JSON file and updates the index."""
     try:
         init_cache()
         if not conversation_id:
@@ -69,7 +69,7 @@ def save_conversation(conversation_id, history, processed_content, title, url=No
         return None
 
 def get_history_list():
-    """サイドバー表示用に、索引ファイルから会話履歴のリストを取得"""
+    """Gets the list of conversation histories from the index file for sidebar display."""
     try:
         index = _read_index()
         history_list = list(index.values())
@@ -81,8 +81,8 @@ def get_history_list():
 
 def rebuild_index():
     """
-    既存の会話ファイル（.json）をすべて読み込み、索引ファイルを再構築する。
-    初回起動時や索引ファイルが破損した場合に使う。
+    Reads all existing conversation files (.json) and rebuilds the index file.
+    Used on first launch or if the index file is corrupted.
     """
     print("Rebuilding conversation index...")
     init_cache()
@@ -115,14 +115,14 @@ def rebuild_index():
     print("Index rebuild complete.")
 
 def ensure_index_exists():
-    """索引ファイルが存在しない場合、再構築を実行する"""
+    """If the index file does not exist, rebuilds it."""
     init_cache()
     if not os.path.exists(INDEX_FILE):
         rebuild_index()
 
 
 def load_conversation(conversation_id):
-    """会話履歴をファイルから読み込む"""
+    """Loads a conversation history from a file."""
     try:
         file_path = os.path.join(CONVERSATION_DIR, f"{conversation_id}.json")
         if not os.path.exists(file_path):
@@ -136,7 +136,7 @@ def load_conversation(conversation_id):
         return None
 
 def get_cache_info():
-    """保存されている会話の数と合計サイズを取得"""
+    """Gets the number of saved conversations and their total size."""
     try:
         init_cache()
         convo_files = [f for f in os.listdir(CONVERSATION_DIR) if f.endswith('.json')]
@@ -147,7 +147,7 @@ def get_cache_info():
         return {'count': 0, 'total_size': 0}
 
 def clear_all_cache():
-    """すべての会話履歴を削除"""
+    """Deletes all conversation histories."""
     try:
         if os.path.exists(CONVERSATION_DIR):
             shutil.rmtree(CONVERSATION_DIR)

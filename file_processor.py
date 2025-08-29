@@ -100,7 +100,7 @@ def process_file(logger, file_path, queue):
         raise FileProcessingError(f"ファイルの処理中に予期せぬエラーが発生しました:\n{str(e)}")
 
 def process_text_file(logger, file_path):
-    """テキストファイルを読み込む"""
+    """Reads a text file."""
     try:
         try:
             with open(file_path, 'r', encoding='utf-8') as f:
@@ -121,7 +121,7 @@ def process_text_file(logger, file_path):
         raise FileProcessingError(f"テキストファイルの読み込みに失敗しました:\n{str(e)}")
 
 def process_pdf(logger, file_path):
-    """PDFファイルからテキストを抽出 (pypdfを使用)"""
+    """Extracts text from a PDF file (using pypdf)."""
     try:
         if logger: logger.info(f"PDFファイルを処理中: {os.path.basename(file_path)}")
 
@@ -144,7 +144,7 @@ def process_pdf(logger, file_path):
         raise FileProcessingError(f"PDFファイルの解析に失敗しました:\n{str(e)}")
 
 def process_image(logger, file_path):
-    """画像ファイルからOCRでテキストを抽出"""
+    """Extracts text from an image file using OCR."""
     from PIL import Image
     import pytesseract
     img = None
@@ -165,7 +165,7 @@ def process_image(logger, file_path):
         if img: img.close()
 
 def process_media(logger, file_path):
-    """音声/動画ファイルから文字起こしを実行"""
+    """Transcribes audio/video files."""
     from pydub import AudioSegment
     import whisper
     tmp_path = None
@@ -194,7 +194,7 @@ def process_media(logger, file_path):
                 if logger: logger.warning(f"一時ファイルの削除に失敗: {cleanup_error}")
 
 def download_and_process_pdf(logger, url, queue):
-    """URLからPDFをダウンロードして処理"""
+    """Downloads and processes a PDF from a URL."""
     tmp_path = None
     try:
         if logger: logger.info(f"PDFをダウンロード中: {url}")

@@ -1,6 +1,8 @@
+# styles.py
+
 def get_stylesheet(theme_name='light'):
     return """
-        /* --- 全体・基本スタイル --- */
+        /* --- General & Base Styles --- */
         * {
             border: none;
             outline: 0;
@@ -22,7 +24,7 @@ def get_stylesheet(theme_name='light'):
         QCheckBox { color: #495057; }
         QFrame { background-color: transparent; }
 
-        /* --- ローディングアニメーション --- */
+        /* --- Loading Animation --- */
         QLabel#LoadingLabel {
             color: #6c757d;
             font-size: 10pt;
@@ -30,7 +32,7 @@ def get_stylesheet(theme_name='light'):
             padding-left: 10px;
         }
 
-        /* --- サイドパネル --- */
+        /* --- Side Panel --- */
         QFrame#SidePanel { 
             background-color: #ffffff; 
             border-right: 1px solid #dee2e6;
@@ -77,7 +79,7 @@ def get_stylesheet(theme_name='light'):
             margin-top: 5px;
         }
 
-        /* --- メインコンテンツ --- */
+        /* --- Main Content --- */
         QLabel#UserMessageContent { 
             font-size: 10pt; 
             background-color: #e9ecef;
@@ -94,7 +96,7 @@ def get_stylesheet(theme_name='light'):
             border: none;
         }
         
-        /* --- 下部入力バー --- */
+        /* --- Bottom Input Bar --- */
         QFrame#InputContainer {
             background-color: #f8f9fa;
             border-top: none; 
@@ -115,7 +117,7 @@ def get_stylesheet(theme_name='light'):
             padding-left: 15px; 
         }
         
-        /* --- ボタン類 --- */
+        /* --- Buttons --- */
         QPushButton#SendButton, QPushButton#FileButton, QPushButton#SettingsButton {
             background-color: transparent;
             border-radius: 18px;
@@ -132,7 +134,7 @@ def get_stylesheet(theme_name='light'):
             background-color: #fff5f5;
         }
         
-        /* --- 設定ダイアログ --- */
+        /* --- Settings Dialog --- */
         QFrame#SettingsContent {
             background-color: #ffffff;
             border: 1px solid #dee2e6;
@@ -246,7 +248,7 @@ def get_stylesheet(theme_name='light'):
             border-color: #dee2e6; 
         }
         
-        /* --- タブウィジェット --- */
+        /* --- Tab Widget --- */
         QTabWidget::pane { border: none; }
         QTabBar::tab { 
             padding: 10px 15px; 
@@ -259,7 +261,7 @@ def get_stylesheet(theme_name='light'):
         }
         QTabBar::tab:hover { color: #212529; }
 
-        /* --- プログレスバー --- */
+        /* --- Progress Bar --- */
         QProgressBar {
             border: none;
             background-color: #e9ecef;
@@ -272,7 +274,7 @@ def get_stylesheet(theme_name='light'):
             border-radius: 2px;
         }
 
-        /* --- スクロールバー --- */
+        /* --- Scroll Bar --- */
         QScrollBar:vertical {
             border: none;
             background-color: #f8f9fa;
@@ -306,7 +308,7 @@ def get_stylesheet(theme_name='light'):
             background: none;
         }
 
-        /* --- メッセージボックス --- */
+        /* --- Message Box --- */
         QMessageBox {
             background-color: #ffffff;
             color: #212529;
@@ -327,14 +329,14 @@ def get_stylesheet(theme_name='light'):
         }
         QMessageBox QPushButton:default:hover { background-color: #343a40; }
 
-        /* --- ウェルカム画面 --- */
+        /* --- Welcome Screen --- */
         QWidget#WelcomeWidget { background-color: transparent; }
         QLabel#WelcomeSubtitle {
             font-size: 11pt;
             color: #6c757d;
         }
 
-        /* --- サイドパネル履歴アイテム --- */
+        /* --- Side Panel History Item --- */
         QWidget#HistoryItemWidget {
             background-color: transparent;
             border-radius: 6px;
